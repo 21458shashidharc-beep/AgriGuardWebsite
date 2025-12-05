@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Order Confirmation – AgriGuard</title>
+
+<style>
+    body { font-family: Arial; background:#f5f5f5; margin:0; }
+
+    .container {
+        background:white; width:90%; max-width:600px; margin:30px auto;
+        padding:20px; border-radius:12px; text-align:center;
+        box-shadow:0 2px 6px rgba(0,0,0,0.15);
+    }
+
+    h2 { color:#2e7d32; }
+
+    .item-box {
+        background:#e8f5e9; padding:12px; border-radius:8px;
+        margin:10px 0; text-align:left;
+    }
+
+    button {
+        padding:12px 20px; background:#2e7d32; color:white;
+        border:none; border-radius:8px; cursor:pointer; margin-top:20px;
+        font-size:16px;
+    }
+
+    .receipt-btn {
+        background:#0277bd;
+    }
+</style>
+
+</head>
+<body>
+
+<div class="container">
+    <h2>Order Placed Successfully! 🎉</h2>
+
+    <p>Your Order ID:</p>
+    <h3 id="orderID">#000000</h3>
+
+    <h3>Order Summary</h3>
+    <div id="orderItems"></div>
+
+    <h3>Estimated Delivery</h3>
+    <p>3 – 5 Days</p>
+
+    <!-- DOWNLOAD RECEIPT BUTTON -->
+    <button class="receipt-btn" onclick="downloadReceipt()">
+         Download Receipt
+    </button>
+
+    <!-- BACK HOME BUTTON -->
+    <button onclick="window.location.href='index.html'">
+        Back to Home
+    </button>
+</div>
+
+<!-- GLOBAL CART SCRIPT -->
+<script src="cart.js"></script>
+
+<script>
+    // Show Order ID
+    document.getElementById("orderID").innerText = localStorage.getItem("orderID");
+
+    // Show ordered items
+    let cart = getCart();
+    let container = document.getElementById("orderItems");
+    container.innerHTML = "";
+
+    cart.forEach(item => {
+        container.innerHTML += `
+            <div class="item-box">
+                <b>${item.name}</b><br>
+                Qty: ${item.qty}<br>
+                Price: ₹${item.price}
+            </div>
+        `;
+    });
+
+    // Clear cart after order
+    localStorage.setItem("cart", "[]");
+
+    // ⭐ ADD THIS FUNCTION HERE ⭐
+    function downloadReceipt() {
+        const element = document.querySelector(".container");
+        html2pdf(element);
+    }
+</script>
+
+<!-- html2pdf library must be after the script -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</body>
+</html>s

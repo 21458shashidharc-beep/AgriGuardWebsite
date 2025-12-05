@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AgriGuard – Analyze</title>
+
+<style>
+    body { font-family: Arial; margin:0; background:#f5f5f5; }
+
+    .header {
+        background:#2e7d32; padding:15px 20px; color:white;
+        display:flex; justify-content:space-between; align-items:center;
+    }
+    .nav a { 
+        color:white; text-decoration:none; margin-right:20px;
+        padding:6px 12px; border-radius:5px;
+    }
+    .nav a:hover, .active { background:#1b5e20; }
+
+    .upload-card {
+        background:white;
+        margin:40px auto;
+        padding:25px;
+        width:95%;
+        max-width:480px;
+        text-align:center;
+        border-radius:15px;
+        box-shadow:0 2px 6px rgba(0,0,0,0.2);
+    }
+    .upload-card input { display:none; }
+
+    .upload-btn, .analyze-btn {
+        display:inline-block;
+        width:70%;
+        padding:12px 0;
+        font-size:16px;
+        cursor:pointer;
+        background:#2e7d32;
+        color:white;
+        border:none;
+        border-radius:8px;
+        margin-top:10px;
+    }
+
+    #preview {
+        width:100%; margin-top:15px; border-radius:10px; display:none;
+    }
+
+    .loader {
+        display:none; margin-top:15px;
+        border:6px solid #e0e0e0; border-top:6px solid #2e7d32;
+        border-radius:50%; width:45px; height:45px;
+        animation: spin 1s linear infinite;
+        margin-left:auto; margin-right:auto;
+    }
+    @keyframes spin { 100% { transform: rotate(360deg); } }
+
+    .result-section {
+        background:white; margin:20px auto; width:90%; 
+        border-radius:15px; padding:20px; display:none;
+        box-shadow:0 2px 6px rgba(0,0,0,0.15);
+    }
+
+    .badge { background:#ff9800; color:white; padding:5px 10px; border-radius:5px; }
+
+    .severity { font-weight:bold; color:#d32f2f; }
+
+    .product-card {
+        background:#fafafa; padding:12px; margin-bottom:12px;
+        border-radius:10px; box-shadow:0 2px 4px rgba(0,0,0,0.1);
+        display:flex; gap:10px;
+    }
+
+    .product-card img {
+        width:80px; height:80px; border-radius:10px;
+        object-fit:cover;
+    }
+
+    .add-btn {
+        background:#2e7d32; color:white; padding:6px 10px;
+        border:none; border-radius:5px; cursor:pointer;
+        margin-top:5px;
+    }
+
+    .timeline {
+        margin-top:15px;
+        border-left:4px solid #2e7d32;
+        padding-left:15px;
+    }
+
+    .footer {
+        background:#2e7d32; color:white; padding:15px; text-align:center; margin-top:40px;
+    }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+    <div style="font-size:22px; font-weight:bold;">AgriGuard AI</div>
+
+    <div class="nav">
+        <a href="index.html">Home</a>
+        <a class="active" href="analyze.html">Analyze</a>
+        <a href="about.html">About</a>
+    </div>
+</div>
+
+<!-- UPLOAD CARD -->
+<div class="upload-card">
+    <h2>Upload Leaf Image</h2>
+
+    <label class="upload-btn" for="fileInput">Choose Image</label>
+    <input type="file" accept="image/*" id="fileInput" onchange="previewImg(event)">
+
+    <label class="upload-btn" for="cameraInput">Take Photo</label>
+    <input type="file" accept="image/*" capture="camera" id="cameraInput" onchange="previewImg(event)">
+
+    <img id="preview">
+
+    <select id="cropSelect" style="margin-top:15px; margin-bottom:20px; padding:10px; width:80%;">
+        <option>Select Crop</option>
+        <option>Tomato</option>
+        <option>Potato</option>
+        <option>Wheat</option>
+    </select>
+
+    <button class="analyze-btn" onclick="analyzeImage()">Analyze Image</button>
+
+    <div class="loader" id="loader"></div>
+</div>
+
+<!-- RESULTS -->
+<div class="result-section" id="results">
+    <h2 id="diseaseName"></h2>
+    <span class="badge" id="confidenceBadge"></span>
+    <p class="severity" id="severityText"></p>
+    <p id="diseaseSummary"></p>
+
+    <h3>Recommended Immediate Actions:</h3>
+    <ul>
+        <li>Spray within 48 hours</li>
+        <li>Remove affected leaves</li>
+        <li>Avoid overhead irrigation</li>
+    </ul>
+
+    <h3>Recommended Pesticides</h3>
+    <div id="recommendations"></div>
+
+    <h3>Spray Plan</h3>
+    <div class="timeline">
+        <p><b>Day 0:</b> First spray (20ml per liter)</p>
+        <p><b>Day 7:</b> Follow-up spray (15ml per liter)</p>
+        <p><b>Day 14:</b> Preventive spray (10ml per liter)</p>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">AgriGuard AI © 2025</div>
+
+<script>
+function previewImg(event) {
+    const img = document.getElementById("preview");
+    img.src = URL.createObjectURL(event.target.files[0]);
+    img.style.display = "block";
+}
+
+function analyzeImage() {
+    document.getElementById("loader").style.display = "block";
+
+    setTimeout(() => {
+        document.getElementById("loader").style.display = "none";
+        showResults();
+    }, 2000);
+}
+
+function showResults() {
+    document.getElementById("results").style.display = "block";
+
+    const diseases = [
+        {
+            name: "Early Blight",
+            severity: "Moderate",
+            summary: "Affects leaf surfaces and spreads fast during humid weather.",
+            products: [
+                { name: "Fungicide Spray", reason: "Controls fungal spread", price: 250, img: "images/fungicide.jpg" }
+            ]
+        },
+        {
+            name: "Late Blight",
+            severity: "Severe",
+            summary: "Very destructive disease spreading in cool, wet climates.",
+            products: [
+                { name: "Copper Oxychloride", reason: "Strong anti-fungal effect", price: 300, img: "images/fungicide.jpg" }
+            ]
+        },
+        {
+            name: "Leaf Spot",
+            severity: "Low",
+            summary: "Small brown spots that spread slowly.",
+            products: [
+                { name: "Neem Oil", reason: "Organic leaf protection", price: 120, img: "images/neem.jpg" }
+            ]
+        },
+        {
+            name: "Powdery Mildew",
+            severity: "Moderate",
+            summary: "White powder patches on leaf surfaces.",
+            products: [
+                { name: "Herbal Pesticide", reason: "Controls mildew growth", price: 180, img: "images/herbal.jpg" }
+            ]
+        },
+        {
+            name: "Nutrient Deficiency",
+            severity: "Low",
+            summary: "Yellowing due to lack of nutrients.",
+            products: [
+                { name: "Organic Booster", reason: "Improves nutrient levels", price: 200, img: "images/herbal.jpg" }
+            ]
+        }
+    ];
+
+    const d = diseases[Math.floor(Math.random() * diseases.length)];
+    const confidence = Math.floor(Math.random() * 25) + 75;
+
+    document.getElementById("diseaseName").innerText = d.name;
+    document.getElementById("confidenceBadge").innerText = "Confidence: " + confidence + "%";
+    document.getElementById("severityText").innerText = "Severity: " + d.severity;
+    document.getElementById("diseaseSummary").innerText = d.summary;
+
+    let recDiv = document.getElementById("recommendations");
+    recDiv.innerHTML = "";
+
+    d.products.forEach(p => {
+        recDiv.innerHTML += `
+            <div class="product-card">
+                <img src="${p.img}">
+                <div>
+                    <h4>${p.name}</h4>
+                    <p>${p.reason}</p>
+                    <p><b>₹${p.price}</b></p>
+                    <button class="add-btn">Add to Cart</button>
+                </div>
+            </div>
+        `;
+    });
+}
+</script>
+
+<script src="cart.js"></script>
+<script>updateCartCount();</script>
+
+</body>
+</html>

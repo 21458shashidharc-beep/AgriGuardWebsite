@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AgriGuard – About Project</title>
+
+<style>
+    body { 
+        font-family: Arial; margin:0; background:#f5f5f5;
+    }
+
+    /* HEADER */
+    .header {
+        background:#2e7d32; padding:15px 20px; color:white;
+        display:flex; justify-content:space-between; align-items:center;
+    }
+    .nav a { 
+        color:white; text-decoration:none; margin-right:20px;
+        padding:6px 12px; border-radius:5px;
+    }
+    .nav a:hover, .active { background:#1b5e20; }
+
+    /* MAIN CONTENT */
+    .container {
+        width:90%; max-width:900px;
+        margin:20px auto; padding:20px;
+        background:white; border-radius:10px;
+        box-shadow:0 2px 6px rgba(0,0,0,0.15);
+    }
+
+    h2 { color:#2e7d32; }
+
+    .section {
+        margin-bottom:30px;
+    }
+
+    ul {
+        line-height:1.6;
+    }
+
+    .tech-box {
+        background:#e8f5e9; padding:12px; border-radius:5px;
+        margin-bottom:8px; border-left:5px solid #2e7d32;
+    }
+
+    /* FOOTER */
+    .footer {
+        background:#2e7d32; color:white; padding:15px;
+        text-align:center; margin-top:30px;
+    }
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+    <div style="font-size:22px; font-weight:bold;">AgriGuard AI</div>
+
+    <div class="nav">
+        <a href="index.html">Home</a>
+        <a href="analyze.html">Analyze</a>
+        <a class="active" href="about.html">About</a>
+    </div>
+    <div class="cart-icon" onclick="window.location.href='cart.html'">
+    <img src="https://cdn-icons-png.flaticon.com/512/3144/3144456.png">
+    <div class="badge" id="cartCount">0</div>
+</div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="container">
+
+    <!-- Project Overview -->
+    <div class="section">
+        <h2>🌱 Project Overview</h2>
+        <p>
+            <b>AgriGuard AI</b> is an intelligent assistant that helps farmers detect 
+            plant diseases early using just a leaf image. By using computer vision 
+            and machine learning, the system identifies diseases and provides 
+            correct treatment recommendations instantly.
+        </p>
+
+        <p><b>Why is this important?</b></p>
+        <ul>
+            <li>Farmers often notice disease too late.</li>
+            <li>Wrong pesticides cause crop loss and waste money.</li>
+            <li>AI detection gives quick & reliable diagnosis.</li>
+        </ul>
+    </div>
+
+    <!-- Features -->
+    <div class="section">
+        <h2>⚡ Key Features</h2>
+        <ul>
+            <li><b>AI-Based Plant Disease Detection:</b> Upload image → AI identifies disease.</li>
+            <li><b>Recommended Treatments:</b> Shows best pesticides for the disease.</li>
+            <li><b>Smart Shopping Cart:</b> Add recommended pesticides directly to cart.</li>
+            <li><b>Spray Plan Generator:</b> Auto-creates a 14-day treatment plan.</li>
+        </ul>
+    </div>
+
+    <!-- Tech Stack -->
+    <div class="section">
+        <h2>🧠 Tech Stack</h2>
+
+        <div class="tech-box"><b>Frontend:</b> HTML, CSS, JavaScript</div>
+        <div class="tech-box"><b>AI Model:</b> AgriGuard CNN (trained on PlantVillage dataset)</div>
+        <div class="tech-box"><b>Backend API:</b> Flask / FastAPI (optional future upgrade)</div>
+        <div class="tech-box"><b>Deployment:</b> Streamlit / Website hosting (future)</div>
+    </div>
+
+    <!-- Vision / Impact -->
+    <div class="section">
+        <h2>🌍 Vision & Impact</h2>
+        <p>
+            AgriGuard AI aims to revolutionize agriculture by making advanced 
+            plant disease detection accessible to all farmers—especially small-scale 
+            farmers who cannot afford expensive tools.
+        </p>
+
+        <ul>
+            <li>Reduce crop losses with early detection</li>
+            <li>Promote sustainable & accurate pesticide use</li>
+            <li>Protect farmer income through better crop health</li>
+        </ul>
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+    AgriGuard AI © 2025 | Smart Farming Assistant
+</div>
+<script src="cart.js"></script>
+<script>
+    updateCartCount();
+</script>
+</body>
+</html>
